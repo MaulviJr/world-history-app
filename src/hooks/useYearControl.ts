@@ -1,0 +1,35 @@
+import { useEffect, useState } from "react";
+import { MAX_YEAR, MIN_YEAR } from "../data/historicalData";
+
+export function useYearControl(initialYear = 632) {
+  const [yearCE, setYearCE] = useState(initialYear);
+  const [yearInput, setYearInput] = useState(String(initialYear));
+
+  useEffect(() => {
+    setYearInput(String(Math.round(yearCE)));
+  }, [yearCE]);
+
+  const setYear = (year: number) => {
+    const clamped = Math.max(MIN_YEAR, Math.min(MAX_YEAR, year));
+    setYearCE(clamped);
+    setYearInput(String(clamped));
+  };
+
+  const commitYearInput = () => {
+    const value = parseInt(yearInput, 10);
+    if (!isNaN(value)) {
+      setYear(value);
+      return;
+    }
+    setYearInput(String(Math.round(yearCE)));
+  };
+
+  return {
+    yearCE,
+    yearInput,
+    setYearCE,
+    setYearInput,
+    setYear,
+    commitYearInput,
+  };
+}
