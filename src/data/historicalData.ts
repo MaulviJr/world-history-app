@@ -1008,7 +1008,7 @@ export const HISTORICAL_DATA: Power[] = [
     precededBy: "Great Seljuq Empire & Byzantine Anatolia",
     supersededBy: "Ottoman Empire & Anatolian Beyliks",
     geopoliticalNotes:
-      "Weakened by the Mongol invasion at KÃ¶se DaÄŸ (1243) and broke into smaller Turkmen principalities.",
+      "Weakened by the Mongol invasion at Köse Dağ (1243) and broke into smaller Turkmen principalities.",
     keyBattles: [
       {
         year: 1176,
@@ -2341,7 +2341,7 @@ export const BATTLES_DATA: Battle[] = [
     region: "Anatolia & Balkans",
     context: "Russian expansionist ambitions following the Great Northern War.",
     belligerents: "Ottoman Empire vs. Russian Empire",
-    leaders: "BaltacÄ± Mehmet Pasha vs. Peter the Great",
+    leaders: "Baltaci Mehmet Pasha vs. Peter the Great",
     outcome: "Ottoman Victory",
     significance: "Treaty of Pruth secured major Ottoman diplomatic win.",
   },

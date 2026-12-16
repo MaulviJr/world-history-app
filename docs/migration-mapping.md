@@ -132,7 +132,7 @@ The following six distinct region strings occur in the data and match the six `R
 | `PERSONALITIES_DATA` personalities | 28 |
 | `BATTLES_DATA` standalone battles | 34 |
 | **Standalone records total** | **97** |
-| Embedded ruler records across powers | 113 |
+| Embedded ruler records across powers | 154 |
 | Nested `keyBattles` references across powers | 49 |
 | `ERAS` entries | 7 |
 | `REGIONS` entries | 6 |

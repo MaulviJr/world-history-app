@@ -1,0 +1,59 @@
+{
+  "Habbarid Emirate": ["habbarid_sindh"],
+  "Umayyad Caliphate": ["umayyad"],
+  "Mamluk Sultanate": ["mamluk_egypt"],
+  "Ghaznavids & Chandellas": ["ghaznavid", { "label": "Chandellas" }],
+  "Mughal Empire & Nawab of Bengal": ["mughal", { "label": "Nawab of Bengal" }],
+  "Buyids, Seljuks, and Mongol Ilkhanate": ["buyid", "seljuq", "mongol_ilkhanate"],
+  "Ghaznavids and Qarakhanids": [
+    "ghaznavid",
+    { "label": "Qarakhanids" }
+  ],
+  "Samanid Empire & Samanid Military Commanders": [
+    "samanid",
+    { "label": "Samanid Military Commanders" }
+  ],
+  "Great Seljuqs (North) & Ghurids (South)": ["seljuq", "ghurid"],
+  "Great Seljuq Empire & Byzantine Anatolia": ["seljuq", { "label": "Byzantine Anatolia" }],
+  "Ottoman Empire & Anatolian Beyliks": [
+   
+  ],
+  "Fatimid & Seljuk Rule in the Levant": [
+  ],
+  "Ayyubid Sultanate & Mamluk Sultanate": ["ayyubid", "mamluk_egypt"],
+  "Marinids, Zayyanids, and Hafsids": [
+    { "label": "Marinids" },
+    { "label": "Zayyanids" },
+    "hafsid_dynasty"
+  ],
+  "Almohad Empire & Taifa Principalities": [
+    "almohad",
+    { "label": "Taifa Principalities" }
+  ],
+  "Delhi Sultanate & Khwarazmshahs": [
+    "delhi_sultanate",
+    { "label": "Khwarazmshahs" }
+  ],
+  "Fatimid Caliphate & Zengid Dynasty": [
+    "fatimid",
+    { "label": "Zengid Dynasty" }
+  ],
+  "Jalayarids, Muzaffarids & Timurids": [
+    { "label": "Jalayarids" },
+    { "label": "Muzaffarids" },
+    "timurid"
+  ],
+  "Anatolian Beyliks & Sultanate of Rum": [
+    
+  ],
+  "Uzbeks, Safavids, and Mughals": [
+    { "label": "Uzbeks" },
+    "safavid",
+    "mughal"
+  ],
+ "Delhi Sultanate & Timurid Remnants in Kabul": ["delhi_sultanate", { "label": "Timurid Remnants in Kabul" }],
+  "Maratha Empire & British Empire": [
+    "maratha_empire",
+    { "label": "British Empire" }
+  ]
+}

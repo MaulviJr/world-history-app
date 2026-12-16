@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .env
+.env.seed
 .env.local
 .env.*.local
 *.tsbuildinfo
+seed-report.json
 
