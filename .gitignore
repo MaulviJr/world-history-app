@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 .env.seed
+.env.test
 .env.local
 .env.*.local
 *.tsbuildinfo

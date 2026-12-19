@@ -163,6 +163,7 @@ const TABLE_NAMES = [
 const PLACEHOLDER_SUMMARY =
   "Imported from a key battle reference; details pending.";
 const BATCH_SIZE = 100;
+const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // The seed uses dynamic table names before generated database types exist.
 type SeedClient = SupabaseClient<any, "public">;
 
@@ -340,6 +341,13 @@ function buildPlan(
   };
 
   const sourceRecords = collectSourceRecords();
+  for (const region of plan.regions) {
+    if (!SLUG_PATTERN.test(region.slug)) {
+      const message = `Invalid region slug "${region.slug}"; expected ^[a-z0-9]+(-[a-z0-9]+)*$.`;
+      addFailure(report, message, "regions");
+      report.blockers.push(message);
+    }
+  }
   const sourceEntityById = new Map<string, string>();
   const sourceSlugOwners = new Map<string, string>();
   const usedSlugs = new Map<string, string>();
@@ -354,6 +362,12 @@ function buildPlan(
     sourceId: string | null,
     stub = false,
   ): string | null {
+    if (!SLUG_PATTERN.test(row.slug)) {
+      const message = `Invalid slug "${row.slug}" for "${row.name}"; expected ^[a-z0-9]+(-[a-z0-9]+)*$.`;
+      addFailure(report, message, "entities");
+      report.blockers.push(message);
+      return null;
+    }
     const owner = usedSlugs.get(row.slug);
     if (owner) {
       addFailure(
@@ -377,6 +391,12 @@ function buildPlan(
         `${collection} record "${record.name}" has no usable slug; record skipped.`,
         "entities",
       );
+      continue;
+    }
+    if (!SLUG_PATTERN.test(slug)) {
+      const message = `${collection} record "${record.name}" has invalid slug "${slug}"; expected ^[a-z0-9]+(-[a-z0-9]+)*$.`;
+      addFailure(report, message, "entities");
+      report.blockers.push(message);
       continue;
     }
 
@@ -687,6 +707,12 @@ function buildPlan(
     const checkedTargets: RelationAliasTarget[] = [];
     for (const target of targets) {
       if (typeof target === "string") {
+        if (!SLUG_PATTERN.test(target)) {
+          report.blockers.push(
+            `Relation alias "${label}" contains invalid slug "${target}"; expected ^[a-z0-9]+(-[a-z0-9]+)*$.`,
+          );
+          continue;
+        }
         if (!entitiesBySlug.has(target)) {
           report.blockers.push(
             `Relation alias "${label}" points to unknown entity slug "${target}".`,
@@ -942,7 +968,7 @@ function makeReport(mode: "dry-run" | "seed"): SeedReport {
       "Seljuks",
       "Seljuk Rule in the Levant",
       "Umayyad & Abbasid Governorate of Sind",
-      "British Empire (source slug british_empire names British East India Company)",
+      "British Empire (source slug british-east-india-company names British East India Company)",
     ],
     relations: {
       resolved: 0,

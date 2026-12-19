@@ -84,19 +84,61 @@ These are all source lines found containing `Ã` or `Ä`; suggested corrections 
 
 Review/correct these in the source data before seeding. The seed script is expected to fail fast if it detects either marker (`Ã` or `Ä`) anywhere in the historical data.
 
-## Slug review candidates
+## Source ID slug migration
 
-These source IDs appear to disagree materially with their display names or spellings. Other short IDs are retained as existing identifiers rather than mechanically replaced with a full display-name slug. Suggested replacements use hyphen-case. **No IDs or slugs are changed by Stage 1; each proposed rename requires confirmation.**
+All source IDs now use hyphen-case. The following manual names were applied as
+approved; all other changed IDs replace underscores with hyphens.
 
-| Existing ID | Display name | Suggested slug |
-|---|---|---|
-| `british_empire` | British East India Company | `british-east-india-company` |
-| `qadsiyia` | Battle of Qadsiyyah | `battle-of-qadsiyyah` |
-| `asturias_castile` | Kingdom of Castile / Spain | `kingdom-of-castile-spain` |
-| `cordoba_emirate` | Caliphate of Cordoba | `caliphate-of-cordoba` |
-| `rum_seljuq` | Sultanate of Rum | `sultanate-of-rum` |
-| `mamluk_egypt` | Mamluk Sultanate (Cairo) | `mamluk-sultanate-cairo` |
-| `byzantine_early` | Byzantine Empire (Eastern Roman) | `byzantine-empire-eastern-roman` |
+| Previous ID | Current slug |
+|---|---|
+| `byzantine_early` | `byzantine` |
+| `pala_empire` | `pala-empire` |
+| `asturias_castile` | `castile` |
+| `maratha_empire` | `maratha-empire` |
+| `british_empire` | `british-east-india-company` |
+| `sindh_umayyad_abbasid` | `sindh-umayyad-abbasid` |
+| `habbarid_sindh` | `habbarid-sindh` |
+| `cordoba_emirate` | `cordoba-emirate` |
+| `rum_seljuq` | `rum-seljuq` |
+| `crusader_states` | `crusader-states` |
+| `nasrid_granada` | `nasrid-granada` |
+| `hafsid_dynasty` | `hafsid-dynasty` |
+| `mongol_ilkhanate` | `mongol-ilkhanate` |
+| `delhi_sultanate` | `delhi-sultanate` |
+| `mamluk_egypt` | `mamluk-egypt` |
+| `prophet_muhammad` | `prophet-muhammad` |
+| `abu_bakr` | `abu-bakr` |
+| `umar_farooq` | `umar-farooq` |
+| `ali_ibn_abi_talib` | `ali-ibn-abi-talib` |
+| `musa_bin_nusayr` | `musa-bin-nusayr` |
+| `tariq_ibn_ziyad` | `tariq-ibn-ziyad` |
+| `qutayba_bin_muslim` | `qutayba-bin-muslim` |
+| `muhammad_bin_qasim` | `muhammad-bin-qasim` |
+| `abdullah_shah_ghazi` | `abdullah-shah-ghazi` |
+| `abdul_malik` | `abdul-malik` |
+| `umar_b_abdul_aziz` | `umar-b-abdul-aziz` |
+| `harun_ur_rashid` | `harun-ur-rashid` |
+| `abu_hanifa` | `abu-hanifa` |
+| `malik_ibn_anas` | `malik-ibn-anas` |
+| `mahmud_ghazni` | `mahmud-ghazni` |
+| `tughril_beg` | `tughril-beg` |
+| `bahauddin_zikriya` | `bahauddin-zikriya` |
+| `fariduddin_ganj_shakkar` | `fariduddin-ganj-shakkar` |
+| `amir_temur` | `amir-temur` |
+| `siraj_ud_daulah` | `siraj-ud-daulah` |
+| `tipu_sultan` | `tipu-sultan` |
+| `qadsiyia` | `battle-of-qadsiyyah` |
+| `conquest_alandalus` | `conquest-alandalus` |
+| `conquest_sindh` | `conquest-sindh` |
+| `tarain_1` | `tarain-1` |
+| `tarain_2` | `tarain-2` |
+| `baghdad_sack` | `baghdad-sack` |
+| `ayn_jalut` | `ayn-jalut` |
+| `panipat_1` | `panipat-1` |
+| `panipat_2` | `panipat-2` |
+| `three_kings` | `three-kings` |
+| `mohacs_2` | `second-battle-of-mohacs` |
+| `panipat_3` | `panipat-3` |
 
 ## Distinct entity types and region values
 
@@ -143,7 +185,7 @@ The following six distinct region strings occur in the data and match the six `R
 - **No required dates appear missing:** all powers and personalities have `start` and `end`; all standalone battles have `year`. No personality record uses its optional single `year` field.
 - **The app range starts after some source records.** `MIN_YEAR` is 570, but powers include start years 224 (Sasanian) and 330 (Byzantine). `MAX_YEAR` is 1950; the latest current entity end is 1947.
 - **Nested and standalone battle records overlap intentionally.** For example, Yarmuk and Qadsiyyah appear under powers as well as in the standalone battle collection. A battle may also be referenced by multiple powers, with different impacts. The 49 nested references are not 49 additional standalone battle entities.
-- **IDs and displayed names are not always aligned.** For example, the ID `british_empire` has the display name “British East India Company”; the battle ID `qadsiyia` has a name spelled “Battle of Qadsiyyah.”
+- **Some source identifiers were manually aligned with their approved slugs**, including `british-east-india-company`, `battle-of-qadsiyyah`, `byzantine`, `castile`, and `second-battle-of-mohacs`.
 - **Some text has apparent encoding artifacts**, including `KÃ¶se DaÄŸ` and `BaltacÄ± Mehmet Pasha`.
 - **Ruler dates can cross parent boundaries or overlap at transitions.** For example, the Umayyad ruler Mu'awiyah starts in 660 while the associated power starts in 661. Keep the requested overlap-permitting ruler design; do not impose a parent-lifespan or overlap constraint without further review.
 - **Validation still needed:** run automated checks for start/end ordering and pinnacle bounds during the seed phase. This inventory does not substitute for those checks.

@@ -66,7 +66,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "byzantine_early",
+    id: "byzantine",
     name: "Byzantine Empire (Eastern Roman)",
     type: "power",
     region: "Anatolia & Balkans",
@@ -155,7 +155,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "pala_empire",
+    id: "pala-empire",
     name: "Pala Empire (Buddhist)",
     type: "power",
     region: "South & SE Asia",
@@ -201,7 +201,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "asturias_castile",
+    id: "castile",
     name: "Kingdom of Castile / Spain",
     type: "power",
     region: "Al-Andalus & Maghreb",
@@ -283,7 +283,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "maratha_empire",
+    id: "maratha-empire",
     name: "Maratha Empire",
     type: "power",
     region: "South & SE Asia",
@@ -321,7 +321,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "british_empire",
+    id: "british-east-india-company",
     name: "British East India Company",
     type: "power",
     region: "South & SE Asia",
@@ -364,7 +364,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "sindh_umayyad_abbasid",
+    id: "sindh-umayyad-abbasid",
     name: "Umayyad & Abbasid Sind",
     type: "power",
     region: "South & SE Asia",
@@ -398,7 +398,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "habbarid_sindh",
+    id: "habbarid-sindh",
     name: "Habbarid Emirate of Sind",
     type: "power",
     region: "South & SE Asia",
@@ -574,7 +574,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "cordoba_emirate",
+    id: "cordoba-emirate",
     name: "Caliphate of Cordoba",
     type: "power",
     region: "Al-Andalus & Maghreb",
@@ -994,7 +994,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "rum_seljuq",
+    id: "rum-seljuq",
     name: "Sultanate of Rum",
     type: "power",
     region: "Anatolia & Balkans",
@@ -1050,7 +1050,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "crusader_states",
+    id: "crusader-states",
     name: "Crusader States (Jerusalem)",
     type: "power",
     region: "Arab Heartland",
@@ -1156,7 +1156,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "nasrid_granada",
+    id: "nasrid-granada",
     name: "Nasrid Kingdom of Granada",
     type: "power",
     region: "Al-Andalus & Maghreb",
@@ -1189,7 +1189,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "hafsid_dynasty",
+    id: "hafsid-dynasty",
     name: "Hafsid Dynasty of Ifriqiya",
     type: "power",
     region: "Al-Andalus & Maghreb",
@@ -1315,7 +1315,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "mongol_ilkhanate",
+    id: "mongol-ilkhanate",
     name: "Mongol Empire & Ilkhanate",
     type: "power",
     region: "Persia & Central Asia",
@@ -1371,7 +1371,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "delhi_sultanate",
+    id: "delhi-sultanate",
     name: "Delhi Sultanate",
     type: "power",
     region: "South & SE Asia",
@@ -1450,7 +1450,7 @@ export const HISTORICAL_DATA: Power[] = [
     ],
   },
   {
-    id: "mamluk_egypt",
+    id: "mamluk-egypt",
     name: "Mamluk Sultanate (Cairo)",
     type: "power",
     region: "Egypt & Africa",
@@ -1734,7 +1734,7 @@ export const HISTORICAL_DATA: Power[] = [
 ];
 export const PERSONALITIES_DATA: Personality[] = [
   {
-    id: "prophet_muhammad",
+    id: "prophet-muhammad",
     name: "The Holy Prophet Muhammad",
     type: "prophet",
     region: "Arab Heartland",
@@ -1744,7 +1744,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Received first revelation, initiated public proclamation of Islam, migrated to Madina, established the first Islamic state, and conquered Makkah.",
   },
   {
-    id: "abu_bakr",
+    id: "abu-bakr",
     name: "Hadrat Abu Bakr",
     type: "ruler",
     region: "Arab Heartland",
@@ -1754,7 +1754,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Elected as the first Caliph, successfully fought the Ridda Wars against dissenting tribes, and dispatched early expansion expeditions.",
   },
   {
-    id: "umar_farooq",
+    id: "umar-farooq",
     name: "Hadrat Umar Farooq",
     type: "ruler",
     region: "Arab Heartland",
@@ -1774,7 +1774,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Standardized the text of the Holy Quran (Mushaf), continued naval and territorial expansions (North Africa, Cyprus).",
   },
   {
-    id: "ali_ibn_abi_talib",
+    id: "ali-ibn-abi-talib",
     name: "Hadrat Ali",
     type: "ruler",
     region: "Arab Heartland",
@@ -1794,7 +1794,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Established the Umayyad dynasty with its capital in Damascus, consolidated state administration, and initiated naval campaigns.",
   },
   {
-    id: "musa_bin_nusayr",
+    id: "musa-bin-nusayr",
     name: "Musa ibn Nusayr",
     type: "ruler",
     region: "Al-Andalus & Maghreb",
@@ -1804,7 +1804,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Umayyad governor of Ifriqiya who completed the pacification of Northwest Africa and orchestrated the historic expedition into Al-Andalus.",
   },
   {
-    id: "tariq_ibn_ziyad",
+    id: "tariq-ibn-ziyad",
     name: "Tariq ibn Ziyad",
     type: "ruler",
     region: "Al-Andalus & Maghreb",
@@ -1814,7 +1814,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Berber Umayyad general who led the Muslim conquest of Visigothic Hispania in 711 CE, giving his name to Jabal Tariq (Gibraltar).",
   },
   {
-    id: "qutayba_bin_muslim",
+    id: "qutayba-bin-muslim",
     name: "Qutayba ibn Muslim",
     type: "ruler",
     region: "Persia & Central Asia",
@@ -1824,7 +1824,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Brilliant Umayyad commander who conquered Transoxiana, bringing Bukhara, Samarkand, and Khwarazm under Islamic administration.",
   },
   {
-    id: "muhammad_bin_qasim",
+    id: "muhammad-bin-qasim",
     name: "Muhammad bin Qasim",
     type: "ruler",
     region: "South & SE Asia",
@@ -1834,7 +1834,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Umayyad general who led the conquest of Sindh at age 17, establishing Islamic governance, religious freedom, and trade links.",
   },
   {
-    id: "abdullah_shah_ghazi",
+    id: "abdullah-shah-ghazi",
     name: "Syed Abdullah Shah Ghazi",
     type: "sufi",
     region: "South & SE Asia",
@@ -1844,7 +1844,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Early revered Sufi scholar and descendant of Prophet Muhammad who settled in Sindh, spreading Islamic teachings.",
   },
   {
-    id: "abdul_malik",
+    id: "abdul-malik",
     name: "Abdul Malik ibn Marwan",
     type: "ruler",
     region: "Arab Heartland",
@@ -1854,7 +1854,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Defeated rival claimants, arabized state administration and coinage, and built the Dome of the Rock in Jerusalem.",
   },
   {
-    id: "umar_b_abdul_aziz",
+    id: "umar-b-abdul-aziz",
     name: "Umar b Abdul Aziz",
     type: "ruler",
     region: "Arab Heartland",
@@ -1864,7 +1864,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Instituted major fiscal and social reforms, promoted fair taxation regardless of ethnicity, regarded as a righteous Mujaddid.",
   },
   {
-    id: "harun_ur_rashid",
+    id: "harun-ur-rashid",
     name: "Harun ur Rashid",
     type: "ruler",
     region: "Arab Heartland",
@@ -1874,7 +1874,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Presided over the Islamic Golden Age, patronized science and literature, and conducted successful campaigns against Byzantium.",
   },
   {
-    id: "abu_hanifa",
+    id: "abu-hanifa",
     name: "Imam Abu Hanifa",
     type: "jurist",
     region: "Arab Heartland",
@@ -1884,7 +1884,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Founder of the Hanafi school of Sunni jurisprudence, renowned for his rigorous use of analogical reasoning.",
   },
   {
-    id: "malik_ibn_anas",
+    id: "malik-ibn-anas",
     name: "Imam Malik ibn Anas",
     type: "jurist",
     region: "Egypt & Africa",
@@ -1914,7 +1914,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Master Hadith scholar who compiled Sahih al-Bukhari, universally regarded as the most authentic collection of traditions.",
   },
   {
-    id: "mahmud_ghazni",
+    id: "mahmud-ghazni",
     name: "Mahmud of Ghazni",
     type: "ruler",
     region: "Persia & Central Asia",
@@ -1924,7 +1924,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Defeated Hindu Shahis and Rajput confederacies, annexed Multan and Punjab, and patronized arts and sciences.",
   },
   {
-    id: "tughril_beg",
+    id: "tughril-beg",
     name: "Tughril Beg",
     type: "ruler",
     region: "Persia & Central Asia",
@@ -1934,7 +1934,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Established the Great Seljuk Empire, overthrew Buyids in Baghdad, and united political leadership under Sunni protection.",
   },
   {
-    id: "bahauddin_zikriya",
+    id: "bahauddin-zikriya",
     name: "Bahauddin Zikriya",
     type: "sufi",
     region: "South & SE Asia",
@@ -1944,7 +1944,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Introduced and established the Suhrawardi Sufi order in the Indo-Pakistan subcontinent.",
   },
   {
-    id: "fariduddin_ganj_shakkar",
+    id: "fariduddin-ganj-shakkar",
     name: "Fariduddin Ganj Shakkar",
     type: "sufi",
     region: "South & SE Asia",
@@ -1984,7 +1984,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Mamluk Sultan who defeated the Mongols at Ayn Jalut, expelled Crusaders, and revived the Abbasid Caliphate in Cairo.",
   },
   {
-    id: "amir_temur",
+    id: "amir-temur",
     name: "Amir Temur (Tamerlane)",
     type: "ruler",
     region: "Persia & Central Asia",
@@ -1994,7 +1994,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Turco-Mongol conqueror who founded the Timurid Empire, defeating Ottoman Bayezid I at Ankara and sparking a cultural Renaissance.",
   },
   {
-    id: "siraj_ud_daulah",
+    id: "siraj-ud-daulah",
     name: "Siraj-ud-Daulah",
     type: "ruler",
     region: "South & SE Asia",
@@ -2004,7 +2004,7 @@ export const PERSONALITIES_DATA: Personality[] = [
     desc: "Last independent Nawab of Bengal who heroically resisted British East India Company mercantile aggression at Plassey.",
   },
   {
-    id: "tipu_sultan",
+    id: "tipu-sultan",
     name: "Tipu Sultan (Tiger of Mysore)",
     type: "ruler",
     region: "South & SE Asia",
@@ -2097,7 +2097,7 @@ export const BATTLES_DATA: Battle[] = [
     significance: "Collapsed Byzantine power in Syria.",
   },
   {
-    id: "qadsiyia",
+    id: "battle-of-qadsiyyah",
     name: "Battle of Qadsiyyah",
     year: 636,
     region: "Persia & Central Asia",
@@ -2120,7 +2120,7 @@ export const BATTLES_DATA: Battle[] = [
       "Known as the 'Victory of Victories'; ended organized Sasanian resistance.",
   },
   {
-    id: "conquest_alandalus",
+    id: "conquest-alandalus",
     name: "Conquest of Al-Andalus (Guadalete)",
     year: 711,
     region: "Al-Andalus & Maghreb",
@@ -2131,7 +2131,7 @@ export const BATTLES_DATA: Battle[] = [
     significance: "Established Islamic rule in Iberia (Al-Andalus).",
   },
   {
-    id: "conquest_sindh",
+    id: "conquest-sindh",
     name: "Conquest of Sindh (Debal & Alor)",
     year: 712,
     region: "South & SE Asia",
@@ -2219,7 +2219,7 @@ export const BATTLES_DATA: Battle[] = [
       "Led to the recapture of Jerusalem and triggered the Third Crusade.",
   },
   {
-    id: "tarain_1",
+    id: "tarain-1",
     name: "First Battle of Tarain",
     year: 1191,
     region: "South & SE Asia",
@@ -2231,7 +2231,7 @@ export const BATTLES_DATA: Battle[] = [
       "Temporary halt of Muslim military expansion into the Indo-Gangetic plains.",
   },
   {
-    id: "tarain_2",
+    id: "tarain-2",
     name: "Second Battle of Tarain",
     year: 1192,
     region: "South & SE Asia",
@@ -2243,7 +2243,7 @@ export const BATTLES_DATA: Battle[] = [
       "Decisive defeat of the Rajputs, opening Delhi and North India.",
   },
   {
-    id: "baghdad_sack",
+    id: "baghdad-sack",
     name: "Mongol Sack of Baghdad",
     year: 1258,
     region: "Arab Heartland",
@@ -2254,7 +2254,7 @@ export const BATTLES_DATA: Battle[] = [
     significance: "End of the Abbasid Caliphate and destruction of Baghdad.",
   },
   {
-    id: "ayn_jalut",
+    id: "ayn-jalut",
     name: "Battle of Ayn Jalut",
     year: 1260,
     region: "Egypt & Africa",
@@ -2265,7 +2265,7 @@ export const BATTLES_DATA: Battle[] = [
     significance: "Saved Egypt and Islamic heartlands from Mongol destruction.",
   },
   {
-    id: "panipat_1",
+    id: "panipat-1",
     name: "First Battle of Panipat",
     year: 1526,
     region: "South & SE Asia",
@@ -2277,7 +2277,7 @@ export const BATTLES_DATA: Battle[] = [
     significance: "Establishment of the Mughal Empire in India.",
   },
   {
-    id: "panipat_2",
+    id: "panipat-2",
     name: "Second Battle of Panipat",
     year: 1556,
     region: "South & SE Asia",
@@ -2300,7 +2300,7 @@ export const BATTLES_DATA: Battle[] = [
       "Brought an end to uninterrupted Ottoman naval supremacy in the Mediterranean.",
   },
   {
-    id: "three_kings",
+    id: "three-kings",
     name: "Battle of the Three Kings",
     year: 1578,
     region: "Al-Andalus & Maghreb",
@@ -2324,7 +2324,7 @@ export const BATTLES_DATA: Battle[] = [
     significance: "Persian recovery of Tabriz and Mesopotamia.",
   },
   {
-    id: "mohacs_2",
+    id: "second-battle-of-mohacs",
     name: "Second Battle of Mohacs",
     year: 1687,
     region: "Anatolia & Balkans",
@@ -2370,7 +2370,7 @@ export const BATTLES_DATA: Battle[] = [
       "Established British political supremacy over Bengal, starting colonial rule in India.",
   },
   {
-    id: "panipat_3",
+    id: "panipat-3",
     name: "Third Battle of Panipat",
     year: 1761,
     region: "South & SE Asia",

@@ -1,10 +1,10 @@
 {
-  "Habbarid Emirate": ["habbarid_sindh"],
+  "Habbarid Emirate": ["habbarid-sindh"],
   "Umayyad Caliphate": ["umayyad"],
-  "Mamluk Sultanate": ["mamluk_egypt"],
+  "Mamluk Sultanate": ["mamluk-egypt"],
   "Ghaznavids & Chandellas": ["ghaznavid", { "label": "Chandellas" }],
   "Mughal Empire & Nawab of Bengal": ["mughal", { "label": "Nawab of Bengal" }],
-  "Buyids, Seljuks, and Mongol Ilkhanate": ["buyid", "seljuq", "mongol_ilkhanate"],
+  "Buyids, Seljuks, and Mongol Ilkhanate": ["buyid", "seljuq", "mongol-ilkhanate"],
   "Ghaznavids and Qarakhanids": [
     "ghaznavid",
     { "label": "Qarakhanids" }
@@ -20,18 +20,18 @@
   ],
   "Fatimid & Seljuk Rule in the Levant": [
   ],
-  "Ayyubid Sultanate & Mamluk Sultanate": ["ayyubid", "mamluk_egypt"],
+  "Ayyubid Sultanate & Mamluk Sultanate": ["ayyubid", "mamluk-egypt"],
   "Marinids, Zayyanids, and Hafsids": [
     { "label": "Marinids" },
     { "label": "Zayyanids" },
-    "hafsid_dynasty"
+    "hafsid-dynasty"
   ],
   "Almohad Empire & Taifa Principalities": [
     "almohad",
     { "label": "Taifa Principalities" }
   ],
   "Delhi Sultanate & Khwarazmshahs": [
-    "delhi_sultanate",
+    "delhi-sultanate",
     { "label": "Khwarazmshahs" }
   ],
   "Fatimid Caliphate & Zengid Dynasty": [
@@ -51,9 +51,9 @@
     "safavid",
     "mughal"
   ],
- "Delhi Sultanate & Timurid Remnants in Kabul": ["delhi_sultanate", { "label": "Timurid Remnants in Kabul" }],
+ "Delhi Sultanate & Timurid Remnants in Kabul": ["delhi-sultanate", { "label": "Timurid Remnants in Kabul" }],
   "Maratha Empire & British Empire": [
-    "maratha_empire",
+    "maratha-empire",
     { "label": "British Empire" }
   ]
 }
