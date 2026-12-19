@@ -19,6 +19,9 @@ type SourceRecord = (typeof HISTORICAL_DATA)[number]
   | (typeof PERSONALITIES_DATA)[number]
   | (typeof BATTLES_DATA)[number];
 
+// These stub battle region rows were added manually after the seed.
+const STUB_BATTLE_REGION_ROWS = 15;
+
 const testEnv = parse(readFileSync(resolve(process.cwd(), ".env.test")));
 const supabaseUrl = testEnv.VITE_SUPABASE_URL?.trim();
 const publishableKey = testEnv.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
@@ -250,7 +253,7 @@ describe("hosted seed verification (publishable-key only)", () => {
       regions: REGIONS.length,
       eras: ERAS.length,
       entities: source.length + stubs.length,
-      entity_regions: expectedRegions,
+      entity_regions: expectedRegions + STUB_BATTLE_REGION_ROWS,
       entity_relations: expectedRelationCount(),
       reigns: expectedReigns,
       battles: BATTLES_DATA.length + stubs.length,
@@ -290,7 +293,7 @@ describe("hosted seed verification (publishable-key only)", () => {
       entity_relations: 81,
       battles: 49,
       entity_battles: 49,
-      entity_regions: 124,
+      entity_regions: 139,
     };
 
     await Promise.all(
