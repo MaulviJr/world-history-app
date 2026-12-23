@@ -1,10 +1,33 @@
+// Receives live battles, personalities, and regions from the dashboard.
 import { BookOpen, ChevronRight, Search, X } from "lucide-react";
-import { BATTLES_DATA, PERSONALITIES_DATA, REGIONS } from "../../data/historicalData";
-import type { Entity } from "../../types/history";
+import type { Region } from "../../data/historicalData";
+import type { Battle, Entity, Personality } from "../../types/history";
 
-type Props = { archiveMode: "battle" | "ruler" | null; setArchiveMode: (mode: "battle" | "ruler" | null) => void; archiveSearch: string; setArchiveSearch: (value: string) => void; archiveRegion: string; setArchiveRegion: (value: string) => void; setSelectedEntity: (entity: Entity) => void; };
+type Props = {
+  battles: Battle[];
+  personalities: Personality[];
+  regions: Region[];
+  archiveMode: "battle" | "ruler" | null;
+  setArchiveMode: (mode: "battle" | "ruler" | null) => void;
+  archiveSearch: string;
+  setArchiveSearch: (value: string) => void;
+  archiveRegion: string;
+  setArchiveRegion: (value: string) => void;
+  setSelectedEntity: (entity: Entity) => void;
+};
 
-export default function ArchiveExplorerModal({ archiveMode, setArchiveMode, archiveSearch, setArchiveSearch, archiveRegion, setArchiveRegion, setSelectedEntity }: Props) {
+export default function ArchiveExplorerModal({
+  battles,
+  personalities,
+  regions,
+  archiveMode,
+  setArchiveMode,
+  archiveSearch,
+  setArchiveSearch,
+  archiveRegion,
+  setArchiveRegion,
+  setSelectedEntity,
+}: Props) {
   return archiveMode ? (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           
@@ -19,9 +42,9 @@ export default function ArchiveExplorerModal({ archiveMode, setArchiveMode, arch
                   
                   {archiveMode === "battle"
                     ? "Battles & Campaigns Archive (" +
-                      BATTLES_DATA.length +
+                      battles.length +
                       ")"
-                    : "Rulers & PERSONALITIES_DATA Archive"}
+                    : "Rulers & Personalities Archive"}
                 </h3>
               </div>
               <button
@@ -55,7 +78,7 @@ export default function ArchiveExplorerModal({ archiveMode, setArchiveMode, arch
               >
                 
                 <option value="All">All Regions</option>
-                {REGIONS.map((r) => (
+                {regions.map((r) => (
                   <option key={r.title} value={r.title}>
                     {r.title}
                   </option>
@@ -65,8 +88,8 @@ export default function ArchiveExplorerModal({ archiveMode, setArchiveMode, arch
             <div className="flex-1 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
               
               {(archiveMode === "battle"
-                ? BATTLES_DATA
-                : PERSONALITIES_DATA
+                ? battles
+                : personalities
               )
                 .filter((item) => {
                   const matchesSearch =

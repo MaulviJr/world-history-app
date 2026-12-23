@@ -1,5 +1,7 @@
+// Receives live archive data from useEntities and passes it to archive views.
 import { useState } from "react";
-import { MAX_YEAR, MIN_YEAR } from "../../data/historicalData";
+import { MAX_YEAR, MIN_YEAR } from "../../config/timeline";
+import { useEntities } from "../../hooks/useEntities";
 import { useAiChronicle } from "../../hooks/useAiChronicle";
 import { useHistoricalQa } from "../../hooks/useHistoricalQa";
 import { usePlayback } from "../../hooks/usePlayback";
@@ -17,6 +19,22 @@ import TimelineControls from "./TimelineControls";
 type ArchiveMode = "battle" | "ruler" | null;
 
 export default function IslamicHistoryDashboard() {
+  const {
+    powers,
+    personalities,
+    battles,
+    regions,
+    isLoading,
+    isError,
+    refreshFailed,
+    error,
+    refetch,
+  } = useEntities();
+  const hasArchiveData =
+    powers.length > 0 ||
+    personalities.length > 0 ||
+    battles.length > 0 ||
+    regions.length > 0;
   const { yearCE, yearInput, setYearCE, setYearInput, setYear } = useYearControl();
   const [rangeStart, setRangeStart] = useState(MIN_YEAR);
   const [rangeEnd, setRangeEnd] = useState(MAX_YEAR);
@@ -39,13 +57,57 @@ export default function IslamicHistoryDashboard() {
         setIsPlaying={playback.setIsPlaying}
       />
       <main className="max-w-7xl mx-auto px-4 pt-6 space-y-6">
-        <TimelineControls yearCE={yearCE} setYearInput={setYearInput} {...playback} rangeStart={rangeStart} rangeEnd={rangeEnd} setRangeStart={setRangeStart} setRangeEnd={setRangeEnd} setYearCE={setYear} />
-        <LifespanChart yearCE={yearCE} rangeStart={rangeStart} rangeEnd={rangeEnd} setYearCE={setYearCE} setYearInput={setYearInput} setIsPlaying={playback.setIsPlaying} setSelectedEntity={setSelectedEntity} />
-        <ArchiveButtons onOpenExplorer={setArchiveMode} />
-        <RegionGrid yearCE={yearCE} setSelectedEntity={setSelectedEntity} />
+        {refreshFailed && (
+          <p className="text-xs text-amber-700" role="status">
+            Showing a saved copy
+          </p>
+        )}
+        {isError ? (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+            <p>{error instanceof Error ? error.message : "The archive could not be loaded."}</p>
+            <button
+              type="button"
+              onClick={() => {
+                void refetch();
+              }}
+              className="mt-2 rounded-lg bg-red-700 px-3 py-1.5 text-white hover:bg-red-800"
+            >
+              Try again
+            </button>
+          </div>
+        ) : isLoading && !hasArchiveData ? (
+          <p className="rounded-xl border border-gray-200 bg-white p-6 text-sm text-gray-500" role="status">
+            Loading the archive...
+          </p>
+        ) : (
+          <>
+            <TimelineControls yearCE={yearCE} setYearInput={setYearInput} {...playback} rangeStart={rangeStart} rangeEnd={rangeEnd} setRangeStart={setRangeStart} setRangeEnd={setRangeEnd} setYearCE={setYear} />
+            <LifespanChart powers={powers} yearCE={yearCE} rangeStart={rangeStart} rangeEnd={rangeEnd} setYearCE={setYearCE} setYearInput={setYearInput} setIsPlaying={playback.setIsPlaying} setSelectedEntity={setSelectedEntity} />
+            <ArchiveButtons battles={battles} onOpenExplorer={setArchiveMode} />
+            <RegionGrid
+              powers={powers}
+              personalities={personalities}
+              battles={battles}
+              regions={regions}
+              yearCE={yearCE}
+              setSelectedEntity={setSelectedEntity}
+            />
+          </>
+        )}
       </main>
       <EntityDetailModal selectedEntity={selectedEntity} setSelectedEntity={setSelectedEntity} aiChronicle={chronicle.aiChronicle} aiLoading={chronicle.aiLoading} generateAiChronicle={chronicle.generate} resetAiChronicle={chronicle.reset} />
-      <ArchiveExplorerModal archiveMode={archiveMode} setArchiveMode={setArchiveMode} archiveSearch={archiveSearch} setArchiveSearch={setArchiveSearch} archiveRegion={archiveRegion} setArchiveRegion={setArchiveRegion} setSelectedEntity={setSelectedEntity} />
+      <ArchiveExplorerModal
+        battles={battles}
+        personalities={personalities}
+        regions={regions}
+        archiveMode={archiveMode}
+        setArchiveMode={setArchiveMode}
+        archiveSearch={archiveSearch}
+        setArchiveSearch={setArchiveSearch}
+        archiveRegion={archiveRegion}
+        setArchiveRegion={setArchiveRegion}
+        setSelectedEntity={setSelectedEntity}
+      />
       <QaChatWidget qaOpen={qaOpen} setQaOpen={setQaOpen} {...qa} />
     </div>
   );

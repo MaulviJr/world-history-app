@@ -1,9 +1,13 @@
+// Receives live battles for the archive count.
 import { Crown, Filter, Swords } from "lucide-react";
-import { BATTLES_DATA, PERSONALITIES_DATA } from "../../data/historicalData";
+import type { Battle } from "../../types/history";
 
-type Props = { onOpenExplorer: (mode: "battle" | "ruler") => void; };
+type Props = {
+  battles: Battle[];
+  onOpenExplorer: (mode: "battle" | "ruler") => void;
+};
 
-export default function ArchiveButtons({ onOpenExplorer }: Props) {
+export default function ArchiveButtons({ battles, onOpenExplorer }: Props) {
   return (
         <div className="flex flex-wrap items-center justify-center gap-3 bg-white p-3 rounded-xl border border-gray-200 shadow-sm">
           
@@ -16,7 +20,7 @@ export default function ArchiveButtons({ onOpenExplorer }: Props) {
             className="px-3 py-1.5 text-xs font-bold bg-rose-600 text-white rounded-lg shadow-sm hover:bg-rose-700 transition-all flex items-center gap-1.5"
           >
             
-            <Swords size={13} /> Battles & Campaigns ({BATTLES_DATA.length})
+            <Swords size={13} /> Battles & Campaigns ({battles.length})
           </button>
           <button
             onClick={() => onOpenExplorer("ruler")}

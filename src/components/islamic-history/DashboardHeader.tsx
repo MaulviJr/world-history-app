@@ -1,6 +1,6 @@
-
+// Receives the current year and editing controls from the dashboard.
 import { Compass } from "lucide-react";
-import { MAX_YEAR, MIN_YEAR } from "../../data/historicalData";
+import { MAX_YEAR, MIN_YEAR } from "../../config/timeline";
 import { getHijriYear } from "../../lib/timeline";
 
 type Props = { yearCE: number; yearInput: string; setYearInput: (value: string) => void; setYearCE: (value: number) => void; setIsPlaying: (value: boolean) => void; };

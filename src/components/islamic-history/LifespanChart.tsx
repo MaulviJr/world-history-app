@@ -1,11 +1,12 @@
+// Receives live powers from the dashboard for the lifespan visualization.
 import { memo } from "react";
 import { BarChart2 } from "lucide-react";
-import { HISTORICAL_DATA } from "../../data/historicalData";
 import { CHART_WIDTH, LABEL_WIDTH, TRACK_WIDTH, WINDOW_YEARS } from "../../constants/chart";
 import { computeBarSegments } from "../../lib/chart";
-import type { Entity } from "../../types/history";
+import type { Entity, Power } from "../../types/history";
 
 type Props = {
+  powers: Power[];
   yearCE: number;
   rangeStart: number;
   rangeEnd: number;
@@ -15,7 +16,7 @@ type Props = {
   setSelectedEntity: (entity: Entity) => void;
 };
 
-function LifespanChart({ yearCE, rangeStart, rangeEnd, setYearCE, setYearInput, setIsPlaying, setSelectedEntity }: Props) {
+function LifespanChart({ powers, yearCE, rangeStart, rangeEnd, setYearCE, setYearInput, setIsPlaying, setSelectedEntity }: Props) {
   return (
     <section className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
       <div className="flex items-center justify-between mb-3">
@@ -49,7 +50,7 @@ function LifespanChart({ yearCE, rangeStart, rangeEnd, setYearCE, setYearInput, 
                 <div className="bg-rose-600 text-white text-[9px] px-1 rounded absolute -top-1 -translate-x-1/2 font-bold shadow-sm whitespace-nowrap">{Math.floor(yearCE)} CE</div>
               </div>
             )}
-            {HISTORICAL_DATA.filter((power) => power.end >= rangeStart && power.start <= rangeEnd && power.end >= yearCE - WINDOW_YEARS && power.start <= yearCE + WINDOW_YEARS).map((power) => {
+            {powers.filter((power) => power.end >= rangeStart && power.start <= rangeEnd && power.end >= yearCE - WINDOW_YEARS && power.start <= yearCE + WINDOW_YEARS).map((power) => {
               const { leftPercent, widthPercent, riseWidth, peakWidth, declineWidth } = computeBarSegments(power, rangeStart, rangeEnd);
               const isActiveAtPlayhead = yearCE >= power.start && yearCE <= power.end;
               const span = rangeEnd - rangeStart;

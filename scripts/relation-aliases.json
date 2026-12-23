@@ -20,7 +20,7 @@
   ],
   "Fatimid & Seljuk Rule in the Levant": [
   ],
-  "Ayyubid Sultanate & Mamluk Sultanate": ["ayyubid", "mamluk-egypt"],
+  "Ayyubid Sultanate & Mamluk Sultanate": [{ "label": "Ayyubid Sultanate" }, "mamluk-egypt"],
   "Marinids, Zayyanids, and Hafsids": [
     { "label": "Marinids" },
     { "label": "Zayyanids" },

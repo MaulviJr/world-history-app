@@ -1,5 +1,6 @@
+// Uses the shared timeline bounds to clamp the selected year.
 import { useEffect, useState } from "react";
-import { MAX_YEAR, MIN_YEAR } from "../data/historicalData";
+import { MAX_YEAR, MIN_YEAR } from "../config/timeline";
 
 export function useYearControl(initialYear = 632) {
   const [yearCE, setYearCE] = useState(initialYear);

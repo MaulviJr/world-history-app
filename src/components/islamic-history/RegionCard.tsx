@@ -1,15 +1,30 @@
+// Receives a region and live archive collections from RegionGrid.
 import { memo } from 'react';
 import { Crown } from 'lucide-react';
-import { BATTLES_DATA, HISTORICAL_DATA, PERSONALITIES_DATA, REGIONS } from '../../data/historicalData';
+import type { Region } from "../../data/historicalData";
 import { getCurrentRulerInfo, getEmpireLifecycle } from '../../lib/timeline';
-import type { Entity } from '../../types/history';
+import type { Battle, Entity, Personality, Power } from '../../types/history';
 
-type Props = { reg: (typeof REGIONS)[number]; yearCE: number; setSelectedEntity: (entity: Entity) => void };
+type Props = {
+  reg: Region;
+  powers: Power[];
+  personalities: Personality[];
+  battles: Battle[];
+  yearCE: number;
+  setSelectedEntity: (entity: Entity) => void;
+};
 
-function RegionCard({ reg, yearCE, setSelectedEntity }: Props) {
-  const activeEmpires = HISTORICAL_DATA.filter((p) => (p.region === reg.title || p.regions?.includes(reg.title)) && yearCE >= p.start && yearCE <= p.end);
-  const activePersonalities = PERSONALITIES_DATA.filter((p) => p.region === reg.title && yearCE >= p.start && yearCE <= p.end);
-  const activeBattles = BATTLES_DATA.filter((b) => b.region === reg.title && Math.abs(b.year - yearCE) <= 3);
+function RegionCard({
+  reg,
+  powers,
+  personalities,
+  battles,
+  yearCE,
+  setSelectedEntity,
+}: Props) {
+  const activeEmpires = powers.filter((p) => (p.region === reg.title || p.regions?.includes(reg.title)) && yearCE >= p.start && yearCE <= p.end);
+  const activePersonalities = personalities.filter((p) => p.region === reg.title && yearCE >= p.start && yearCE <= p.end);
+  const activeBattles = battles.filter((b) => b.region === reg.title && Math.abs(b.year - yearCE) <= 3);
   return (
               <div
                 key={reg.title}

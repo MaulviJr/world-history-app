@@ -9,10 +9,13 @@
     "preview": "vite preview",
     "seed": "tsx scripts/seed.ts",
     "gen:types": "npx supabase gen types typescript --linked > src/types/database.ts",
-    "test:seed": "vitest run tests/seed.spec.ts"
+    "test:seed": "vitest run tests/seed.spec.ts",
+    "test:parity": "vitest run tests/parity.spec.ts",
+    "test:cache": "vitest run tests/localCache.spec.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.108.9",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
