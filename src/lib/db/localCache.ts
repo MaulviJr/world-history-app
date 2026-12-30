@@ -1,5 +1,5 @@
 const CACHE_KEY = "history-archive-cache";
-export const CACHE_VERSION = 1;   // bump when the mapper's output shape changes
+export const CACHE_VERSION = 2;   // bump when the cached archive shape changes
 
 type Stored<T> = { version: number; savedAt: number; data: T };
 

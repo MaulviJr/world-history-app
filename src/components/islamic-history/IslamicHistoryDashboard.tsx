@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { MAX_YEAR, MIN_YEAR } from "../../config/timeline";
 import { useEntities } from "../../hooks/useEntities";
+import { formatSnapshotDate } from "../../lib/formatSnapshotDate";
 import { useAiChronicle } from "../../hooks/useAiChronicle";
 import { useHistoricalQa } from "../../hooks/useHistoricalQa";
 import { usePlayback } from "../../hooks/usePlayback";
@@ -27,6 +28,8 @@ export default function IslamicHistoryDashboard() {
     isLoading,
     isError,
     refreshFailed,
+    source,
+    generatedAt,
     error,
     refetch,
   } = useEntities();
@@ -35,6 +38,7 @@ export default function IslamicHistoryDashboard() {
     personalities.length > 0 ||
     battles.length > 0 ||
     regions.length > 0;
+  const formattedGeneratedAt = formatSnapshotDate(generatedAt);
   const { yearCE, yearInput, setYearCE, setYearInput, setYear } = useYearControl();
   const [rangeStart, setRangeStart] = useState(MIN_YEAR);
   const [rangeEnd, setRangeEnd] = useState(MAX_YEAR);
@@ -57,7 +61,12 @@ export default function IslamicHistoryDashboard() {
         setIsPlaying={playback.setIsPlaying}
       />
       <main className="max-w-7xl mx-auto px-4 pt-6 space-y-6">
-        {refreshFailed && (
+        {source === "snapshot" ? (
+          <p className="text-xs text-sky-700" role="status">
+            Showing an offline copy
+            {formattedGeneratedAt ? ` from ${formattedGeneratedAt}` : ""}
+          </p>
+        ) : refreshFailed && (
           <p className="text-xs text-amber-700" role="status">
             Showing a saved copy
           </p>
