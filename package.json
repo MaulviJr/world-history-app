@@ -15,7 +15,8 @@
     "test:parity": "vitest run tests/parity.spec.ts",
     "test:cache": "vitest run tests/localCache.spec.ts",
     "test:fallback": "vitest run tests/loadArchive.spec.ts tests/snapshot.spec.ts",
-    "test:url": "vitest run tests/urlState.spec.ts"
+    "test:url": "vitest run tests/urlState.spec.ts",
+    "test:entity-url": "vitest run tests/useSelectedEntity.spec.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

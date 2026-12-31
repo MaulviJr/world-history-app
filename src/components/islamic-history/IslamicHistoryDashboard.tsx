@@ -61,6 +61,7 @@ export default function IslamicHistoryDashboard() {
     battles,
     isLoading,
     isError,
+    currentYear: yearCE,
   });
   const [archiveMode, setArchiveMode] = useState<ArchiveMode>(null);
   const [archiveSearch, setArchiveSearch] = useState("");
@@ -68,6 +69,21 @@ export default function IslamicHistoryDashboard() {
   const [qaOpen, setQaOpen] = useState(false);
   const qa = useHistoricalQa();
   const chronicle = useAiChronicle();
+
+  // The overlay covers the controls, and the year must not change under the reader.
+  useEffect(() => {
+    if (
+      (selectedEntity !== null || archiveMode !== null) &&
+      playback.isPlaying
+    ) {
+      playback.setIsPlaying(false);
+    }
+  }, [
+    archiveMode,
+    playback.isPlaying,
+    playback.setIsPlaying,
+    selectedEntity,
+  ]);
 
   useEffect(() => {
     const yearParam = searchParams.get("year");
