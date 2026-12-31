@@ -1,15 +1,15 @@
 // Receives live archive data from useEntities and passes it to archive views.
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { MAX_YEAR, MIN_YEAR } from "../../config/timeline";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { DEFAULT_YEAR, MAX_YEAR, MIN_YEAR } from "../../config/timeline";
 import { useEntities } from "../../hooks/useEntities";
 import { formatSnapshotDate } from "../../lib/formatSnapshotDate";
 import { useAiChronicle } from "../../hooks/useAiChronicle";
 import { useHistoricalQa } from "../../hooks/useHistoricalQa";
 import { usePlayback } from "../../hooks/usePlayback";
+import { useSelectedEntity } from "../../hooks/useSelectedEntity";
 import { useYearControl } from "../../hooks/useYearControl";
 import { parseYear } from "../../lib/urlState";
-import type { Entity } from "../../types/history";
 import ArchiveButtons from "./ArchiveButtons";
 import ArchiveExplorerModal from "./ArchiveExplorerModal";
 import DashboardHeader from "./DashboardHeader";
@@ -20,12 +20,14 @@ import RegionGrid from "./RegionGrid";
 import TimelineControls from "./TimelineControls";
 
 type ArchiveMode = "battle" | "ruler" | null;
-const DEFAULT_YEAR = 632;
 
 export default function IslamicHistoryDashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const latestSearchParams = useRef(searchParams);
   latestSearchParams.current = searchParams;
+  const latestLocationState = useRef(location.state);
+  latestLocationState.current = location.state;
   const lastObservedYearParam = useRef(searchParams.get("year"));
   const yearWriteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingYearWrite = useRef<number | null>(null);
@@ -53,7 +55,13 @@ export default function IslamicHistoryDashboard() {
   const [rangeStart, setRangeStart] = useState(MIN_YEAR);
   const [rangeEnd, setRangeEnd] = useState(MAX_YEAR);
   const playback = usePlayback(yearCE, setYearCE, rangeEnd);
-  const [selectedEntity, setSelectedEntity] = useState<Entity | null>(null);
+  const [selectedEntity, setSelectedEntity] = useSelectedEntity({
+    powers,
+    personalities,
+    battles,
+    isLoading,
+    isError,
+  });
   const [archiveMode, setArchiveMode] = useState<ArchiveMode>(null);
   const [archiveSearch, setArchiveSearch] = useState("");
   const [archiveRegion, setArchiveRegion] = useState("All");
@@ -67,12 +75,18 @@ export default function IslamicHistoryDashboard() {
 
     lastObservedYearParam.current = yearParam;
     if (pendingYearWrite.current !== null) {
-      if (
-        (parseYear(yearParam, MIN_YEAR, MAX_YEAR) ?? DEFAULT_YEAR) ===
-        pendingYearWrite.current
-      ) {
+      const nextYear =
+        parseYear(yearParam, MIN_YEAR, MAX_YEAR) ?? DEFAULT_YEAR;
+      if (nextYear === pendingYearWrite.current) {
         pendingYearWrite.current = null;
+        return;
       }
+      if (yearWriteTimer.current !== null) {
+        clearTimeout(yearWriteTimer.current);
+        yearWriteTimer.current = null;
+      }
+      pendingYearWrite.current = null;
+      setYear(nextYear);
       return;
     }
 
@@ -104,7 +118,10 @@ export default function IslamicHistoryDashboard() {
         return;
       }
       next.set("year", String(yearCE));
-      setSearchParams(next, { replace: true });
+      setSearchParams(next, {
+        replace: true,
+        state: latestLocationState.current,
+      });
     }, 300); // Safari throttles history.replaceState, so avoid writing on every slider tick.
 
     return () => {
