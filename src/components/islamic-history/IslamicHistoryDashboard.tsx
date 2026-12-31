@@ -1,5 +1,6 @@
 // Receives live archive data from useEntities and passes it to archive views.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { MAX_YEAR, MIN_YEAR } from "../../config/timeline";
 import { useEntities } from "../../hooks/useEntities";
 import { formatSnapshotDate } from "../../lib/formatSnapshotDate";
@@ -7,6 +8,7 @@ import { useAiChronicle } from "../../hooks/useAiChronicle";
 import { useHistoricalQa } from "../../hooks/useHistoricalQa";
 import { usePlayback } from "../../hooks/usePlayback";
 import { useYearControl } from "../../hooks/useYearControl";
+import { parseYear } from "../../lib/urlState";
 import type { Entity } from "../../types/history";
 import ArchiveButtons from "./ArchiveButtons";
 import ArchiveExplorerModal from "./ArchiveExplorerModal";
@@ -18,8 +20,15 @@ import RegionGrid from "./RegionGrid";
 import TimelineControls from "./TimelineControls";
 
 type ArchiveMode = "battle" | "ruler" | null;
+const DEFAULT_YEAR = 632;
 
 export default function IslamicHistoryDashboard() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const latestSearchParams = useRef(searchParams);
+  latestSearchParams.current = searchParams;
+  const lastObservedYearParam = useRef(searchParams.get("year"));
+  const yearWriteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingYearWrite = useRef<number | null>(null);
   const {
     powers,
     personalities,
@@ -39,7 +48,8 @@ export default function IslamicHistoryDashboard() {
     battles.length > 0 ||
     regions.length > 0;
   const formattedGeneratedAt = formatSnapshotDate(generatedAt);
-  const { yearCE, yearInput, setYearCE, setYearInput, setYear } = useYearControl();
+  const initialYear = parseYear(searchParams.get("year"), MIN_YEAR, MAX_YEAR) ?? DEFAULT_YEAR;
+  const { yearCE, yearInput, setYearCE, setYearInput, setYear } = useYearControl(initialYear);
   const [rangeStart, setRangeStart] = useState(MIN_YEAR);
   const [rangeEnd, setRangeEnd] = useState(MAX_YEAR);
   const playback = usePlayback(yearCE, setYearCE, rangeEnd);
@@ -50,6 +60,61 @@ export default function IslamicHistoryDashboard() {
   const [qaOpen, setQaOpen] = useState(false);
   const qa = useHistoricalQa();
   const chronicle = useAiChronicle();
+
+  useEffect(() => {
+    const yearParam = searchParams.get("year");
+    if (yearParam === lastObservedYearParam.current) return;
+
+    lastObservedYearParam.current = yearParam;
+    if (pendingYearWrite.current !== null) {
+      if (
+        (parseYear(yearParam, MIN_YEAR, MAX_YEAR) ?? DEFAULT_YEAR) ===
+        pendingYearWrite.current
+      ) {
+        pendingYearWrite.current = null;
+      }
+      return;
+    }
+
+    setYear(parseYear(yearParam, MIN_YEAR, MAX_YEAR) ?? DEFAULT_YEAR);
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (yearWriteTimer.current !== null) {
+      clearTimeout(yearWriteTimer.current);
+      yearWriteTimer.current = null;
+      pendingYearWrite.current = null;
+    }
+    if (playback.isPlaying) return;
+
+    const urlYear =
+      parseYear(latestSearchParams.current.get("year"), MIN_YEAR, MAX_YEAR) ??
+      DEFAULT_YEAR;
+    if (urlYear === yearCE) return;
+
+    pendingYearWrite.current = yearCE;
+    yearWriteTimer.current = setTimeout(() => {
+      yearWriteTimer.current = null;
+      const next = new URLSearchParams(latestSearchParams.current);
+      const latestUrlYear =
+        parseYear(latestSearchParams.current.get("year"), MIN_YEAR, MAX_YEAR) ??
+        DEFAULT_YEAR;
+      if (latestUrlYear === yearCE) {
+        pendingYearWrite.current = null;
+        return;
+      }
+      next.set("year", String(yearCE));
+      setSearchParams(next, { replace: true });
+    }, 300); // Safari throttles history.replaceState, so avoid writing on every slider tick.
+
+    return () => {
+      if (yearWriteTimer.current !== null) {
+        clearTimeout(yearWriteTimer.current);
+        yearWriteTimer.current = null;
+        pendingYearWrite.current = null;
+      }
+    };
+  }, [yearCE, playback.isPlaying, setSearchParams]);
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-gray-800 font-sans pb-16">
