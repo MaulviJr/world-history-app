@@ -1,5 +1,6 @@
 // Receives the current year and editing controls from the dashboard.
 import { Compass } from "lucide-react";
+import { Link } from "react-router-dom";
 import { MAX_YEAR, MIN_YEAR } from "../../config/timeline";
 import { getHijriYear } from "../../lib/timeline";
 
@@ -23,6 +24,12 @@ export default function DashboardHeader({ yearCE, yearInput, setYearInput, setYe
               (570–1950 CE)
             </p>
           </div>
+          <Link
+            className="text-xs font-semibold text-[#8e672e] hover:text-[#755222] whitespace-nowrap"
+            to="/admin/login"
+          >
+            Editor sign in
+          </Link>
           <div className="flex items-center gap-6 bg-[#fcfbfa] px-5 py-2 rounded-xl border border-[#e6dece]">
             
             <div className="text-center">
